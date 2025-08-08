@@ -1,0 +1,180 @@
+
+.custom-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  padding: 15px 20px;
+  background-color: rgba(0, 0, 0, 0.494);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+}
+
+.custom-navbar:hover {
+  background-color: rgba(17, 37, 24, 0.323);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* الشعار */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+ color: #4caf50;
+  font-weight: 900;
+  font-size: 28px; 
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  gap: 10px;
+}
+
+.navbar-brand:hover {
+  color: #50ff55ba;
+  transform: scale(1.05);
+}
+
+.cactus-icon {
+  margin-right: 10px;
+  font-size: 34px;
+  color: #5bff5b;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  transition: max-height 0.3s ease;
+}
+
+.nav-link {
+  color: #ccc;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  position: relative;
+  padding: 5px 0;
+  transition: color 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: #4caf50;
+  transform: translateY(-3px);
+}
+
+.nav-link.active {
+  color: #4caf50;
+  font-weight: 700;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 3px;
+  width: 100%;
+  background-color: #4caf50;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-icon {
+  font-size: 20px;
+  color: #7cbf7c;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.cart-link:hover .cart-icon {
+  color: #4caf50;
+  transform: scale(1.1);
+}
+
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #7cbf7c;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  z-index: 1100;
+}
+
+.menu-toggle:hover {
+  color: #4caf50;
+}
+
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar-links {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    z-index: 999;
+  }
+
+  .navbar-links.active {
+    max-height: 300px; 
+  }
+
+  .nav-link {
+    font-size: 18px;
+    color: #ccc;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: #4caf50;
+  }
+}
+.cart-count-badge {
+  position: absolute;
+  top: 0;
+  right: -8px;
+  background-color: red;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-weight: bold;
+}
